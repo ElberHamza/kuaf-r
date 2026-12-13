@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HairStudio | Profesyonel Kuaför</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	
+	<header>
+	    <div class="logo">HairStudio<span>.</span></div>
+
+	    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç">
+	        ☰
+	    </button>
+
+	    <nav id="nav-menu">
+	        <a href="#anasayfa">Ana Sayfa</a>
+	        <a href="#hizmetler">Hizmetlerimiz</a>
+	        <a href="#hakkimizda">Hakkımızda</a>
+			<a href="#ekibimiz">Ekibimiz</a>
+	        <a href="#iletisim">İletişim</a>
+	    </nav>
+
+	    <a href="#randevu" class="appointment-btn">Randevu Al</a>
+	</header>
+
+	<section id="anasayfa" class="hero">
+	    <div class="hero-content">
+	        <span class="hero-subtitle">HAIRSTUDIO'YA HOŞ GELDİNİZ</span>
+
+	        <h1>Tarzını Yenile,<br>
+	            <span>Farkını Ortaya Koy.</span>
+	        </h1>
+
+	        <p>
+	            Profesyonel dokunuşlar, özel bakım ve
+	            kusursuz bir görünüm için doğru yerdesiniz.
+	        </p>
+
+	        <a href="#hizmetler" class="hero-btn">
+	            Hizmetlerimizi Keşfet
+	        </a>
+	    </div>
+	</section>
+	
+	<section id="hizmetler">
+	    <div class="section-heading">
+	        <span>SIZE ÖZEL HİZMETLER</span>
+	        <h2>Güzelliğinize Değer Katıyoruz</h2>
+	        <p>Tarzınıza uygun profesyonel hizmetlerimizi keşfedin.</p>
+	    </div>
+
+	    <div id="service-list">
+	        <!-- Hizmetler JavaScript ile API'den gelecek -->
+	    </div>
+	</section>
+	
+	<!-- HAKKIMIZDA -->
+	<section id="hakkimizda" class="about-section">
+
+	    <div class="about-image">
+	        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f"
+	             alt="HairStudio kuaför salonu">
+	    </div>
+
+	    <div class="about-content">
+	        <span>BİZ KİMİZ?</span>
+	        <h2>Güzelliğiniz Bizim Tutkumuz.</h2>
+
+	        <p>
+	            HairStudio olarak güzellik ve bakım alanında
+	            profesyonel hizmet sunuyoruz. Her müşterimizin
+	            tarzına ve beklentisine özel çözümler üretiyoruz.
+	        </p>
+
+	        <p>
+	            Kaliteli ürünlerimiz, deneyimli ekibimiz ve
+	            modern salonumuzla kendinizi özel hissetmenizi
+	            sağlıyoruz.
+	        </p>
+	    </div>
+
+	</section>
+
+
+	<!-- EKİBİMİZ -->
+	<section id="ekibimiz" class="team-section">
+
+	    <div class="section-heading">
+	        <span>PROFESYONEL KADROMUZ</span>
+	        <h2>Uzman Ekibimiz</h2>
+	        <p>Güzelliğiniz için çalışan profesyonel ekibimiz.</p>
+	    </div>
+
+		
+		
+		<section id="ekibimiz" class="team-section">
+
+		    <div class="section-heading">
+		        <span>PROFESYONEL KADROMUZ</span>
+		        <h2>Uzman Ekibimiz</h2>
+		        <p>Güzelliğiniz için çalışan profesyonel ekibimiz.</p>
+		    </div>
+
+		    <div class="team-container">
+
+		        <div class="team-card" data-name="Ahmet Yılmaz"
+		             data-role="Saç Tasarım Uzmanı"
+		             data-description="Modern saç kesimi ve kişiye özel saç tasarımı konusunda uzman.">
+		            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmet Yılmaz">
+		            <h3>Ahmet Yılmaz</h3>
+		            <p>Saç Tasarım Uzmanı</p>
+		            <span class="team-more">Profili İncele →</span>
+		        </div>
+
+		        <div class="team-card" data-name="Elif Demir"
+		             data-role="Saç Bakım Uzmanı"
+		             data-description="Profesyonel saç bakımı ve saç yenileme uygulamalarında uzman.">
+		            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elif Demir">
+		            <h3>Elif Demir</h3>
+		            <p>Saç Bakım Uzmanı</p>
+		            <span class="team-more">Profili İncele →</span>
+		        </div>
+
+		        <div class="team-card" data-name="Mehmet Kaya"
+		             data-role="Stil Danışmanı"
+		             data-description="Kişiye özel stil oluşturma ve görünüm danışmanlığı sunar.">
+		            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Mehmet Kaya">
+		            <h3>Mehmet Kaya</h3>
+		            <p>Stil Danışmanı</p>
+		            <span class="team-more">Profili İncele →</span>
+		        </div>
+
+		    </div>
+
+		</section>
+
+		<div id="team-modal" class="modal">
+		    <div class="modal-content">
+		        <button id="close-team" class="modal-close">×</button>
+		        <span>HAIRSTUDIO EKİBİ</span>
+		        <h2 id="team-name"></h2>
+		        <h3 id="team-role"></h3>
+		        <p id="team-description"></p>
+		    </div>
+		</div>
+
+
+	</section>
+
+
+	<!-- İLETİŞİM -->
+	
+	<section id="iletisim" class="contact-section">
+
+	    <div class="contact-heading">
+	        <span>İLETİŞİME GEÇİN</span>
+	        <h2>Sizi Salonumuzda Ağırlamaktan<br>Mutluluk Duyarız.</h2>
+	        <p>Sorularınız ve randevu talepleriniz için bizimle iletişime geçin.</p>
+	    </div>
+
+	    <div class="contact-layout">
+
+	        <div class="contact-info">
+
+	            <div class="contact-box">
+	                <span>01</span>
+	                <div>
+	                    <h3>Adresimiz</h3>
+	                    <p>Salon adresinizi buraya yazın.</p>
+	                </div>
+	            </div>
+
+	            <div class="contact-box">
+	                <span>02</span>
+	                <div>
+	                    <h3>Telefon</h3>
+	                    <p>0555 000 00 00</p>
+	                </div>
+	            </div>
+
+	            <div class="contact-box">
+	                <span>03</span>
+	                <div>
+	                    <h3>Çalışma Saatleri</h3>
+	                    <p>Pazartesi - Cumartesi</p>
+	                    <p>09:00 - 20:00</p>
+	                </div>
+	            </div>
+
+	            <a href="tel:+905550000000" class="contact-button">
+	                Bizi Arayın →
+	            </a>
+
+	        </div>
+
+	        <div class="contact-image">
+	            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f"
+	                 alt="Kuaför salonu iç mekan">
+	            <div class="image-caption">
+	                <h3>HairStudio</h3>
+	                <p>Güzelliğiniz bizim önceliğimiz.</p>
+	            </div>
+	        </div>
+
+	    </div>
+
+	</section>
+
+
+
+	<footer>
+	    <div class="logo">HairStudio<span>.</span></div>
+	    <p>Güzelliğinize değer katıyoruz.</p>
+	    <p>© 2026 HairStudio - Tüm hakları saklıdır.</p>
+	</footer>
+
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>

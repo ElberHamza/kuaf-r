@@ -1,0 +1,327 @@
+
+// API ADRESLERİ
+const API_URL = "http://localhost:8081/api/services";
+const EMPLOYEE_API = "http://localhost:8081/api/employees";
+
+// GENEL DEĞİŞKENLER
+let employees = [];
+let currentIndex = 0;
+
+const teamContainer = document.getElementById("team-container");
+const teamModal = document.getElementById("team-modal");
+
+// =====================================================
+// HİZMETLERİ YÜKLE
+// =====================================================
+
+async function loadServices() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Hizmetler alınamadı! HTTP: " + response.status);
+        }
+
+        const services = await response.json();
+
+        const serviceList = document.getElementById("service-list");
+
+        if (!serviceList) {
+            console.error("service-list elementi bulunamadı.");
+            return;
+        }
+
+        serviceList.innerHTML = "";
+
+        services.forEach(service => {
+            const card = document.createElement("div");
+            card.className = "service-card";
+
+            const name = document.createElement("h3");
+            name.textContent = service.name;
+
+            const description = document.createElement("p");
+            description.textContent = service.description ?? "";
+
+            const price = document.createElement("h4");
+            price.textContent = `${service.price} TL`;
+
+            const duration = document.createElement("span");
+            duration.textContent = `${service.duration} dakika`;
+
+            card.append(name, description, price, duration);
+            serviceList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Hizmet hatası:", error);
+
+        const serviceList = document.getElementById("service-list");
+
+        if (serviceList) {
+            serviceList.textContent =
+                "Hizmetler yüklenirken bir hata oluştu.";
+        }
+    }
+}
+
+// =====================================================
+// MOBİL MENÜ
+// =====================================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#nav-menu a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("active");
+        });
+    });
+}
+
+// =====================================================
+// ÇALIŞANLARI API'DEN YÜKLE
+// =====================================================
+
+async function loadEmployees() {
+    const loading = document.getElementById("team-loading");
+
+    try {
+        console.log("Çalışanlar yükleniyor...");
+
+        const response = await fetch(`${EMPLOYEE_API}/active`);
+
+        console.log("API yanıtı:", response.status);
+
+        if (!response.ok) {
+            throw new Error("API hatası: " + response.status);
+        }
+
+        employees = await response.json();
+
+        console.log("API'den gelen çalışan sayısı:", employees.length);
+        console.log("Gelen çalışanlar:", employees);
+
+        renderEmployees();
+
+        if (loading) {
+            loading.style.display = "none";
+        }
+
+    } catch (error) {
+        console.error("Çalışanlar yüklenirken hata:", error);
+
+        if (loading) {
+            loading.textContent =
+                "Çalışanlar yüklenemedi. Lütfen tekrar deneyin.";
+        }
+    }
+}
+
+// =====================================================
+// ÇALIŞAN KARTLARINI OLUŞTUR
+// =====================================================
+
+function renderEmployees() {
+
+    if (!teamContainer) {
+        console.error("team-container elementi bulunamadı.");
+        return;
+    }
+
+    teamContainer.innerHTML = "";
+
+    if (employees.length === 0) {
+        teamContainer.textContent = "Henüz çalışan eklenmemiş.";
+        return;
+    }
+
+    employees.forEach(employee => {
+
+        const card = document.createElement("div");
+        card.className = "team-card";
+
+        // ÇALIŞAN FOTOĞRAFI
+        const image = document.createElement("img");
+
+        image.src = employee.imageUrl || "images/default-user.png";
+        image.alt = employee.name || "Çalışan";
+
+        image.onerror = function () {
+            this.onerror = null;
+            this.src = "images/default-user.png";
+        };
+
+        // ÇALIŞAN ADI
+        const name = document.createElement("h3");
+        name.textContent = employee.name || "";
+
+        // ÇALIŞAN GÖREVİ
+        const role = document.createElement("p");
+        role.textContent = employee.role || "";
+
+        // PROFİL BUTONU
+        const more = document.createElement("span");
+        more.className = "team-more";
+        more.textContent = "Profili İncele →";
+
+        card.append(image, name, role, more);
+
+        // DETAY PENCERESİNİ AÇ
+        card.addEventListener("click", () => {
+            openEmployeeModal(employee);
+        });
+
+        teamContainer.appendChild(card);
+    });
+
+    currentIndex = 0;
+
+    updateCarousel();
+}
+
+// =====================================================
+// ÇALIŞAN DETAY PENCERESİ
+// =====================================================
+
+function openEmployeeModal(employee) {
+
+    if (!teamModal) {
+        console.error("team-modal elementi bulunamadı.");
+        return;
+    }
+
+    document.getElementById("team-name").textContent =
+        employee.name || "";
+
+    document.getElementById("team-role").textContent =
+        employee.role || "";
+
+    document.getElementById("team-description").textContent =
+        employee.description || employee.specialty || "";
+
+    const modalImage = document.getElementById("team-modal-image");
+
+    modalImage.src = employee.imageUrl || "images/default-user.png";
+    modalImage.alt = employee.name || "Çalışan";
+
+    modalImage.onerror = function () {
+        this.onerror = null;
+        this.src = "images/default-user.png";
+    };
+
+    teamModal.classList.add("active");
+}
+
+// =====================================================
+// DETAY PENCERESİNİ KAPAT
+// =====================================================
+
+const closeTeam = document.getElementById("close-team");
+
+if (closeTeam && teamModal) {
+    closeTeam.addEventListener("click", () => {
+        teamModal.classList.remove("active");
+    });
+
+    teamModal.addEventListener("click", event => {
+        if (event.target === teamModal) {
+            teamModal.classList.remove("active");
+        }
+    });
+}
+
+// =====================================================
+// EKİP KAYDIRMA SİSTEMİ
+// =====================================================
+
+// Ekrana göre kaç çalışan gösterileceğini belirle
+function getVisibleCount() {
+
+    if (window.innerWidth <= 600) {
+        return 1;
+    }
+
+    if (window.innerWidth <= 900) {
+        return 2;
+    }
+
+    return 3;
+}
+
+// Görünecek çalışan kartlarını güncelle
+function updateCarousel() {
+
+    if (!teamContainer) return;
+
+    const cards = teamContainer.querySelectorAll(".team-card");
+    const visibleCount = getVisibleCount();
+
+    cards.forEach((card, index) => {
+
+        const position =
+            (index - currentIndex + cards.length) % cards.length;
+
+        card.style.display =
+            position < visibleCount ? "block" : "none";
+    });
+}
+
+// SONRAKİ ÇALIŞAN
+const nextButton = document.getElementById("team-next");
+
+if (nextButton) {
+    nextButton.addEventListener("click", () => {
+
+        const visibleCount = getVisibleCount();
+
+        if (employees.length <= visibleCount) return;
+
+        const maxIndex = employees.length - visibleCount;
+
+        currentIndex++;
+
+        if (currentIndex > maxIndex) {
+            currentIndex = 0;
+        }
+
+        updateCarousel();
+    });
+}
+
+// ÖNCEKİ ÇALIŞAN
+const prevButton = document.getElementById("team-prev");
+
+if (prevButton) {
+    prevButton.addEventListener("click", () => {
+
+        const visibleCount = getVisibleCount();
+
+        if (employees.length <= visibleCount) return;
+
+        const maxIndex = employees.length - visibleCount;
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+            currentIndex = maxIndex;
+        }
+
+        updateCarousel();
+    });
+}
+
+// EKRAN BOYUTU DEĞİŞİNCE
+window.addEventListener("resize", updateCarousel);
+
+// =====================================================
+// UYGULAMAYI BAŞLAT
+// =====================================================
+
+loadServices();
+loadEmployees();

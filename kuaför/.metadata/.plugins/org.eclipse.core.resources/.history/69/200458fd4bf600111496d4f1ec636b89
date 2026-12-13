@@ -1,0 +1,515 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6ae72;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.appointment-btn,
+.hero-btn {
+    background: #d6ae72;
+    color: #111;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background: linear-gradient(
+        90deg,
+        #111 30%,
+        #333 100%
+    );
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+#hizmetler {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#hizmetler h2 {
+    font-size: 35px;
+    color: #d6ae72;
+}
+
+
+#service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: #202020;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #444;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+}
+
+.service-card h3 {
+    color: #d6ae72;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.service-card span {
+    color: #aaa;
+}
+
+
+/* GENEL TASARIM */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: #fff;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #111;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d6ae72;
+}
+
+nav a {
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d6ae72;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #d6ae72;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ANA SAYFA */
+
+.hero {
+    min-height: 650px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.95) 0%,
+            rgba(0,0,0,0.65) 55%,
+            rgba(0,0,0,0.15) 100%
+        ),
+        url("https://images.unsplash.com/photo-1560066984-138dadb4c035")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-subtitle {
+    color: #d6ae72;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    color: #d6ae72;
+}
+
+.hero-content p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-btn {
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.hero-btn:hover,
+.appointment-btn:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+/* HİZMETLER */
+
+#hizmetler {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: #d6ae72;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 18px 0;
+    color: #fff;
+}
+
+.section-heading p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+#service-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 25px;
+}
+
+.service-card {
+    background: #1d1d1d;
+    padding: 35px 28px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.service-card h3 {
+    color: #d6ae72;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.service-card p {
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-size: 25px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.service-card span {
+    color: #d6ae72;
+    font-size: 14px;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 0 5%;
+        position: sticky;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #181818;
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    header nav.active {
+        display: flex;
+    }
+
+    .appointment-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 0 7%;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    #hizmetler {
+        padding: 70px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* HAKKIMIZDA */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 100px 10%;
+    background: #181818;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-content span {
+    color: #d6ae72;
+    letter-spacing: 3px;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.about-content p {
+    color: #bbb;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* EKİBİMİZ */
+
+.team-section {
+    padding: 100px 10%;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    background: #1d1d1d;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+}
+
+.team-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    margin: 20px 0 10px;
+    color: #d6ae72;
+}
+
+.team-card p {
+    color: #aaa;
+}
+
+/* İLETİŞİM */
+
+.contact-section {
+    padding: 100px 10%;
+    background: #181818;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-item {
+    padding: 30px;
+    background: #222;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.contact-item h3 {
+    color: #d6ae72;
+    margin-bottom: 15px;
+}
+
+.contact-item p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 10%;
+    text-align: center;
+    background: #0b0b0b;
+}
+
+footer .logo {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #999;
+    margin: 10px 0;
+}
+
+/* MOBİL */
+
+@media (max-width: 768px) {
+
+    .about-section {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .team-section,
+    .contact-section {
+        padding: 65px 7%;
+    }
+}
+
+

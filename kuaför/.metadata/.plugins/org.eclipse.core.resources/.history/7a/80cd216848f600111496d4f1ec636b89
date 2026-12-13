@@ -1,0 +1,5 @@
+package com.hairstudio.config;
+
+public class CorsConfig {
+
+}

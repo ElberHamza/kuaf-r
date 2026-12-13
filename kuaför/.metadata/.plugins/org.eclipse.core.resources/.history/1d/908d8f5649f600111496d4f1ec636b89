@@ -1,0 +1,40 @@
+
+const API_URL = "http://localhost:8081/api/services";
+
+async function loadServices() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Hizmetler alınamadı!");
+        }
+
+        const services = await response.json();
+
+        const serviceList = document.getElementById("service-list");
+
+        serviceList.innerHTML = "";
+
+        services.forEach(service => {
+            const card = document.createElement("div");
+
+            card.className = "service-card";
+
+            card.innerHTML = `
+                <h3>${service.name}</h3>
+                <p>${service.description ?? ""}</p>
+                <h4>${service.price} TL</h4>
+                <span>${service.duration} dakika</span>
+            `;
+
+            serviceList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Hata:", error);
+        document.getElementById("service-list").innerHTML =
+            "<p>Hizmetler yüklenirken bir hata oluştu.</p>";
+    }
+}
+
+loadServices();

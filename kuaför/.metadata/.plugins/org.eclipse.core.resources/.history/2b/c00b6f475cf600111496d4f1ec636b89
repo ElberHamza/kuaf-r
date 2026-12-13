@@ -1,0 +1,93 @@
+
+const API_URL = "http://localhost:8081/api/services";
+
+async function loadServices() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Hizmetler alınamadı!");
+        }
+
+        const services = await response.json();
+
+        const serviceList = document.getElementById("service-list");
+
+        serviceList.innerHTML = "";
+
+        services.forEach(service => {
+            const card = document.createElement("div");
+
+            card.className = "service-card";
+
+            card.innerHTML = `
+                <h3>${service.name}</h3>
+                <p>${service.description ?? ""}</p>
+                <h4>${service.price} TL</h4>
+                <span>${service.duration} dakika</span>
+            `;
+
+            serviceList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Hata:", error);
+        document.getElementById("service-list").innerHTML =
+            "<p>Hizmetler yüklenirken bir hata oluştu.</p>";
+    }
+}
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+});
+
+document.querySelectorAll("#nav-menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+    });
+});
+
+
+// EKİP ÜYELERİ ETKİLEŞİMİ
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const teamCards = document.querySelectorAll(".team-card");
+    const modal = document.getElementById("team-modal");
+    const closeButton = document.getElementById("close-team");
+
+	teamCards.forEach(function (card) {
+	    card.addEventListener("click", function () {
+	        document.getElementById("team-name").textContent = card.dataset.name;
+	        document.getElementById("team-role").textContent = card.dataset.role;
+	        document.getElementById("team-description").textContent = card.dataset.description;
+
+	        const image = card.querySelector("img");
+
+	        document.getElementById("team-modal-image").src = image.src;
+	        document.getElementById("team-modal-image").alt = card.dataset.name;
+
+	        modal.classList.add("active");
+	    });
+
+
+    });
+
+    closeButton.addEventListener("click", function () {
+        modal.classList.remove("active");
+    });
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            modal.classList.remove("active");
+        }
+    });
+
+});
+
+
+
+loadServices();

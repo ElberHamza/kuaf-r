@@ -1,0 +1,79 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6ae72;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.appointment-btn,
+.hero-btn {
+    background: #d6ae72;
+    color: #111;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background: linear-gradient(
+        90deg,
+        #111 30%,
+        #333 100%
+    );
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+#hizmetler {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#hizmetler h2 {
+    font-size: 35px;
+    color: #d6ae72;
+}

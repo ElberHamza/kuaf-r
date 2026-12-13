@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HairStudio | Profesyonel Kuaför</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">HairStudio</div>
+
+        <nav>
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#hizmetler">Hizmetlerimiz</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <a href="#randevu" class="appointment-btn">
+            Randevu Al
+        </a>
+    </header>
+
+    <section id="anasayfa" class="hero">
+        <div class="hero-content">
+            <h1>Tarzını Yenile,<br>Farkını Ortaya Koy.</h1>
+            <p>
+                Profesyonel dokunuşlarla kendinizi
+                yeniden keşfedin.
+            </p>
+            <a href="#hizmetler" class="hero-btn">
+                Hizmetlerimizi Keşfet
+            </a>
+        </div>
+    </section>
+
+    <section id="hizmetler">
+        <h2>Hizmetlerimiz</h2>
+        <div id="service-list"></div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

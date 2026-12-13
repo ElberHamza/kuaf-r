@@ -1,0 +1,5 @@
+package com.hairstudio.employee;
+
+public class EmployeeRepository {
+
+}

@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HairStudio | Profesyonel Kuaför</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	
+	<header>
+	    <div class="logo">HairStudio<span>.</span></div>
+
+	    <button class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç">
+	        ☰
+	    </button>
+
+	    <nav id="nav-menu">
+	        <a href="#anasayfa">Ana Sayfa</a>
+	        <a href="#hizmetler">Hizmetlerimiz</a>
+	        <a href="#hakkimizda">Hakkımızda</a>
+	        <a href="#iletisim">İletişim</a>
+	    </nav>
+
+	    <a href="#randevu" class="appointment-btn">Randevu Al</a>
+	</header>
+
+	<section id="anasayfa" class="hero">
+	    <div class="hero-content">
+	        <span class="hero-subtitle">HAIRSTUDIO'YA HOŞ GELDİNİZ</span>
+
+	        <h1>Tarzını Yenile,<br>
+	            <span>Farkını Ortaya Koy.</span>
+	        </h1>
+
+	        <p>
+	            Profesyonel dokunuşlar, özel bakım ve
+	            kusursuz bir görünüm için doğru yerdesiniz.
+	        </p>
+
+	        <a href="#hizmetler" class="hero-btn">
+	            Hizmetlerimizi Keşfet
+	        </a>
+	    </div>
+	</section>
+	
+	<section id="hizmetler">
+	    <div class="section-heading">
+	        <span>SIZE ÖZEL HİZMETLER</span>
+	        <h2>Güzelliğinize Değer Katıyoruz</h2>
+	        <p>Tarzınıza uygun profesyonel hizmetlerimizi keşfedin.</p>
+	    </div>
+
+	    <div id="service-list">
+	        <!-- Hizmetler JavaScript ile API'den gelecek -->
+	    </div>
+	</section>
+	
+	<!-- HAKKIMIZDA -->
+	<section id="hakkimizda" class="about-section">
+
+	    <div class="about-image">
+	        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f"
+	             alt="HairStudio kuaför salonu">
+	    </div>
+
+	    <div class="about-content">
+	        <span>BİZ KİMİZ?</span>
+	        <h2>Güzelliğiniz Bizim Tutkumuz.</h2>
+
+	        <p>
+	            HairStudio olarak güzellik ve bakım alanında
+	            profesyonel hizmet sunuyoruz. Her müşterimizin
+	            tarzına ve beklentisine özel çözümler üretiyoruz.
+	        </p>
+
+	        <p>
+	            Kaliteli ürünlerimiz, deneyimli ekibimiz ve
+	            modern salonumuzla kendinizi özel hissetmenizi
+	            sağlıyoruz.
+	        </p>
+	    </div>
+
+	</section>
+
+
+	<!-- EKİBİMİZ -->
+	<section id="ekibimiz" class="team-section">
+
+	    <div class="section-heading">
+	        <span>PROFESYONEL KADROMUZ</span>
+	        <h2>Uzman Ekibimiz</h2>
+	        <p>Güzelliğiniz için çalışan profesyonel ekibimiz.</p>
+	    </div>
+
+	    <div class="team-container">
+
+	        <div class="team-card">
+	            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d"
+	                 alt="Kuaför uzmanı">
+	            <h3>Ahmet Yılmaz</h3>
+	            <p>Saç Tasarım Uzmanı</p>
+	        </div>
+
+	        <div class="team-card">
+	            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb"
+	                 alt="Güzellik uzmanı">
+	            <h3>Elif Demir</h3>
+	            <p>Saç Bakım Uzmanı</p>
+	        </div>
+
+	        <div class="team-card">
+	            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e"
+	                 alt="Stil uzmanı">
+	            <h3>Mehmet Kaya</h3>
+	            <p>Stil Danışmanı</p>
+	        </div>
+
+	    </div>
+
+	</section>
+
+
+	<!-- İLETİŞİM -->
+	<section id="iletisim" class="contact-section">
+
+	    <div class="section-heading">
+	        <span>BİZE ULAŞIN</span>
+	        <h2>İletişim</h2>
+	        <p>Sorularınız ve randevularınız için bizimle iletişime geçin.</p>
+	    </div>
+
+	    <div class="contact-container">
+
+	        <div class="contact-item">
+	            <h3>Adresimiz</h3>
+	            <p>Kuaför salonu adresi buraya gelecek.</p>
+	        </div>
+
+	        <div class="contact-item">
+	            <h3>Telefon</h3>
+	            <p>0555 000 00 00</p>
+	        </div>
+
+	        <div class="contact-item">
+	            <h3>Çalışma Saatleri</h3>
+	            <p>Pazartesi - Cumartesi</p>
+	            <p>09:00 - 20:00</p>
+	        </div>
+
+	    </div>
+
+	</section>
+
+
+	<footer>
+	    <div class="logo">HairStudio<span>.</span></div>
+	    <p>Güzelliğinize değer katıyoruz.</p>
+	    <p>© 2026 HairStudio - Tüm hakları saklıdır.</p>
+	</footer>
+
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>

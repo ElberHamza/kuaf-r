@@ -1,0 +1,1039 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6ae72;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.appointment-btn,
+.hero-btn {
+    background: #d6ae72;
+    color: #111;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background: linear-gradient(
+        90deg,
+        #111 30%,
+        #333 100%
+    );
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+#hizmetler {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#hizmetler h2 {
+    font-size: 35px;
+    color: #d6ae72;
+}
+
+
+#service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: #202020;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #444;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+}
+
+.service-card h3 {
+    color: #d6ae72;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.service-card span {
+    color: #aaa;
+}
+
+
+/* GENEL TASARIM */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: #fff;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #111;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d6ae72;
+}
+
+nav a {
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d6ae72;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #d6ae72;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ANA SAYFA */
+
+.hero {
+    min-height: 650px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.95) 0%,
+            rgba(0,0,0,0.65) 55%,
+            rgba(0,0,0,0.15) 100%
+        ),
+        url("https://images.unsplash.com/photo-1560066984-138dadb4c035")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-subtitle {
+    color: #d6ae72;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    color: #d6ae72;
+}
+
+.hero-content p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-btn {
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.hero-btn:hover,
+.appointment-btn:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+/* HİZMETLER */
+
+#hizmetler {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: #d6ae72;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 18px 0;
+    color: #fff;
+}
+
+.section-heading p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+#service-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 25px;
+}
+
+.service-card {
+    background: #1d1d1d;
+    padding: 35px 28px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.service-card h3 {
+    color: #d6ae72;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.service-card p {
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-size: 25px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.service-card span {
+    color: #d6ae72;
+    font-size: 14px;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 0 5%;
+        position: sticky;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #181818;
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    header nav.active {
+        display: flex;
+    }
+
+    .appointment-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 0 7%;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    #hizmetler {
+        padding: 70px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* HAKKIMIZDA */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 100px 10%;
+    background: #181818;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-content span {
+    color: #d6ae72;
+    letter-spacing: 3px;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.about-content p {
+    color: #bbb;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* EKİBİMİZ */
+
+.team-section {
+    padding: 100px 10%;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    background: #1d1d1d;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae72;
+}
+
+.team-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    margin: 20px 0 10px;
+    color: #d6ae72;
+}
+
+.team-card p {
+    color: #aaa;
+}
+
+/* İLETİŞİM */
+
+.contact-section {
+    padding: 100px 10%;
+    background: #181818;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-item {
+    padding: 30px;
+    background: #222;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.contact-item h3 {
+    color: #d6ae72;
+    margin-bottom: 15px;
+}
+
+.contact-item p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 10%;
+    text-align: center;
+    background: #0b0b0b;
+}
+
+footer .logo {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #999;
+    margin: 10px 0;
+}
+
+/* MOBİL */
+
+@media (max-width: 768px) {
+
+    .about-section {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .team-section,
+    .contact-section {
+        padding: 65px 7%;
+    }
+}
+
+/* EKİP ETKİLEŞİMİ */
+
+.team-card {
+    cursor: pointer;
+}
+
+.team-card img {
+    transition: transform 0.4s;
+}
+
+.team-card:hover img {
+    transform: scale(1.04);
+}
+
+.team-more {
+    display: inline-block;
+    margin-top: 18px;
+    color: #d6ae72;
+    font-size: 14px;
+}
+
+/* PROFİL PENCERESİ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #202020;
+    border: 1px solid #d6ae72;
+    border-radius: 15px;
+    padding: 45px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content span {
+    color: #d6ae72;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.modal-content h2 {
+    margin: 25px 0 10px;
+}
+
+.modal-content h3 {
+    color: #d6ae72;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* PROFESYONEL İLETİŞİM */
+
+.contact-section {
+    padding: 110px 10%;
+    background: #111;
+}
+
+.contact-heading {
+    margin-bottom: 60px;
+}
+
+.contact-heading span {
+    color: #d6ae72;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.contact-heading h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.contact-heading p {
+    color: #aaa;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.contact-box {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.contact-box > span {
+    color: #d6ae72;
+    font-size: 22px;
+}
+
+.contact-box h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.contact-button {
+    display: inline-block;
+    width: fit-content;
+    background: #d6ae72;
+    color: #111;
+    padding: 15px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-button:hover {
+    background: white;
+}
+
+.contact-image {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.contact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px;
+    background: linear-gradient(transparent, rgba(0,0,0,.9));
+}
+
+.image-caption h3 {
+    color: #d6ae72;
+    font-size: 28px;
+}
+
+.image-caption p {
+    color: white;
+    margin-top: 10px;
+}
+
+@media(max-width:768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-heading h2 {
+        font-size: 30px;
+    }
+
+    .contact-image {
+        height: 320px;
+    }
+}
+.team-card {
+    position: relative;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.team-card img,
+.team-card h3,
+.team-card p,
+.team-card .team-more {
+    pointer-events: none;
+}
+
+
+.team-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.team-card * {
+    pointer-events: none;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: #202020;
+    border: 1px solid #d6ae72;
+    border-radius: 15px;
+    padding: 45px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: white;
+    margin: 25px 0 10px;
+}
+
+.modal-content h3 {
+    color: #d6ae72;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+.team-card img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px 8px 0 0;
+}
+#team-modal-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto;
+}
+
+
+/* EKİP KAYDIRMA ALANI */
+
+.team-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.team-viewport {
+    flex: 1;
+    overflow: hidden;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.team-card {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    text-align: center;
+    animation: teamFade 0.3s ease;
+}
+
+.team-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.team-arrow {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #b58b50;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.team-arrow:hover {
+    background: #8e6838;
+    transform: scale(1.1);
+}
+
+@keyframes teamFade {
+    from {
+        opacity: 0.3;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .team-card img {
+        height: 280px;
+    }
+
+    .team-carousel {
+        gap: 8px;
+    }
+
+    .team-arrow {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* EKİP KAYDIRMA DÜZELTMESİ */
+
+.team-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.team-container {
+    display: flex !important;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.team-card {
+    flex: 0 0 calc((100% - 50px) / 3);
+    min-width: 0;
+}
+
+.team-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .team-card {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .team-card {
+        flex-basis: 100%;
+    }
+}
+
+
+/* =====================================================
+   ANİMASYONLU SONSUZ EKİP SLIDER
+===================================================== */
+
+.team-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.team-container {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: stretch;
+
+    width: 100%;
+    gap: 25px;
+
+    transform: translateX(0);
+
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+
+    will-change: transform;
+}
+
+.team-card {
+    flex: 0 0 calc((100% - 50px) / 3) !important;
+    min-width: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .team-card {
+        flex: 0 0 calc((100% - 25px) / 2) !important;
+    }
+}
+
+/* Telefon */
+@media (max-width: 600px) {
+    .team-container {
+        gap: 15px;
+    }
+
+    .team-card {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* Ok butonları */
+.team-arrow {
+    transition: background 0.3s, transform 0.3s;
+}
+
+.team-arrow:hover {
+    transform: scale(1.1);
+}
+
+
+.appointment-section {
+    padding: 80px 8%;
+    background: #f8f5f0;
+}
+
+.appointment-form-container {
+    max-width: 600px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+#appointmentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#appointmentForm label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#appointmentForm input,
+#appointmentForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.appointment-submit {
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #d6ae72;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.appointment-submit:hover {
+    background: #c49a5d;
+}

@@ -1,0 +1,5 @@
+package com.hairstudio.service;
+
+public class ServiceController {
+
+}

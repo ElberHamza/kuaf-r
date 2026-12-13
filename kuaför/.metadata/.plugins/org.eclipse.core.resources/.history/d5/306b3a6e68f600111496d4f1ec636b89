@@ -1,0 +1,107 @@
+package com.hairstudio.appointment;
+
+import com.hairstudio.employee.Employee;
+import com.hairstudio.employee.EmployeeRepository;
+import com.hairstudio.service.ServiceRepository;
+
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+@Component
+public class AppointmentService {
+
+    private final AppointmentRepository appointmentRepository;
+    private final EmployeeRepository employeeRepository;
+    private final ServiceRepository serviceRepository;
+
+    public AppointmentService(
+            AppointmentRepository appointmentRepository,
+            EmployeeRepository employeeRepository,
+            ServiceRepository serviceRepository) {
+
+        this.appointmentRepository = appointmentRepository;
+        this.employeeRepository = employeeRepository;
+        this.serviceRepository = serviceRepository;
+    }
+
+    @Transactional
+    public Appointment createAppointment(
+            String customerName,
+            String customerPhone,
+            Long serviceId,
+            Long employeeId,
+            LocalDate appointmentDate,
+            LocalTime startTime) {
+
+        // Müşteri bilgilerini kontrol et
+        if (customerName == null || customerName.isBlank()) {
+            throw new IllegalArgumentException("Müşteri adı boş olamaz.");
+        }
+
+        if (customerPhone == null || customerPhone.isBlank()) {
+            throw new IllegalArgumentException("Telefon numarası boş olamaz.");
+        }
+
+        // Tarih kontrolü
+        if (appointmentDate == null || appointmentDate.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("Geçmiş bir tarihe randevu alınamaz.");
+        }
+
+        if (startTime == null) {
+            throw new IllegalArgumentException("Randevu saati seçilmelidir.");
+        }
+
+        // Çalışanı bul
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Çalışan bulunamadı."));
+
+        if (!employee.isActive()) {
+            throw new IllegalArgumentException("Seçilen çalışan aktif değil.");
+        }
+
+        // Hizmeti bul
+        com.hairstudio.service.Service service = serviceRepository.findById(serviceId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Hizmet bulunamadı."));
+
+        if (!Boolean.TRUE.equals(service.getActive())) {
+            throw new IllegalArgumentException("Seçilen hizmet aktif değil.");
+        }
+
+        // Hizmet süresine göre bitiş saatini hesapla
+        LocalTime endTime = startTime.plusMinutes(service.getDuration());
+
+        // Aynı çalışanın saat çakışmasını kontrol et
+        boolean hasConflict = appointmentRepository.hasOverlappingAppointment(
+                employeeId,
+                appointmentDate,
+                startTime,
+                endTime
+        );
+
+        if (hasConflict) {
+            throw new IllegalArgumentException(
+                    "Bu çalışan seçilen saatte başka bir müşteriye hizmet veriyor."
+            );
+        }
+
+        // Randevuyu oluştur
+        Appointment appointment = new Appointment();
+
+        appointment.setCustomerName(customerName);
+        appointment.setCustomerPhone(customerPhone);
+        appointment.setService(service);
+        appointment.setEmployee(employee);
+        appointment.setAppointmentDate(appointmentDate);
+        appointment.setStartTime(startTime);
+        appointment.setEndTime(endTime);
+        appointment.setStatus("PENDING");
+
+        return appointmentRepository.save(appointment);
+    }
+}
+

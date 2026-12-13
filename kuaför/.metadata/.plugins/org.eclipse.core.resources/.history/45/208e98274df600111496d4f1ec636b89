@@ -1,0 +1,72 @@
+
+const API_URL = "http://localhost:8081/api/services";
+
+async function loadServices() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Hizmetler alınamadı!");
+        }
+
+        const services = await response.json();
+
+        const serviceList = document.getElementById("service-list");
+
+        serviceList.innerHTML = "";
+
+        services.forEach(service => {
+            const card = document.createElement("div");
+
+            card.className = "service-card";
+
+            card.innerHTML = `
+                <h3>${service.name}</h3>
+                <p>${service.description ?? ""}</p>
+                <h4>${service.price} TL</h4>
+                <span>${service.duration} dakika</span>
+            `;
+
+            serviceList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Hata:", error);
+        document.getElementById("service-list").innerHTML =
+            "<p>Hizmetler yüklenirken bir hata oluştu.</p>";
+    }
+}
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+});
+
+document.querySelectorAll("#nav-menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+    });
+});
+
+function showTeam(name, role, description) {
+    document.getElementById("team-name").textContent = name;
+    document.getElementById("team-role").textContent = role;
+    document.getElementById("team-description").textContent = description;
+
+    document.getElementById("team-modal").classList.add("active");
+}
+
+function closeTeam() {
+    document.getElementById("team-modal").classList.remove("active");
+}
+
+document.getElementById("team-modal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeTeam();
+    }
+});
+
+
+loadServices();
